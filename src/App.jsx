@@ -371,7 +371,7 @@ export default function App() {
     const qrText = qrData?.point_of_interaction?.qr_code;
 
     return (
-      <div className="fixed inset-0 backdrop-blur-md bg-black/40 flex items-center justify-center z-50 p-4">
+      <div className="min-h-screen bg-animated-gradient flex items-center justify-center p-4 md:p-6">
         <div className="bg-white rounded-3xl p-8 w-full max-w-md shadow-2xl text-center">
           <h2 className="text-2xl font-bold mb-6 text-[#1e3a8a]">Finalize o pagamento</h2>
 
@@ -431,7 +431,7 @@ export default function App() {
 
   // ====== RENDERIZAÇÃO ======
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#1e3a8a] via-[#3b82f6] to-[#bfdbfe] flex items-center justify-center p-4 md:p-6">
+    <div className="min-h-screen bg-animated-gradient flex items-center justify-center p-4 md:p-6">
       <div className="w-full max-w-4xl">
 
         {gameStage === 'start' && (
