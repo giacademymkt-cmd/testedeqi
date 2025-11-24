@@ -1,1 +1,22 @@
 @import "tailwindcss";
+
+/* Animated gradient background */
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.bg-animated-gradient {
+    background: linear-gradient(270deg, #1e3a8a, #3b82f6, #bfdbfe);
+    background-size: 600% 600%;
+    animation: gradientBG 8s ease infinite;
+}

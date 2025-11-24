@@ -296,20 +296,28 @@ export default function App() {
   const gerarPix = async () => {
     setLoading(true);
     try {
-      const res = await fetch("/api/criarPagamentoPix", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          valor: 5.0,
-          descricao: `Teste QI - ${userName || 'Usuário'}`,
-          email: "usuario@exemplo.com"
-        }),
+      // Chave PIX estática fornecida pelo usuário (Asaas)
+      const staticKey = 'c656233b-722d-43f8-9ad3-e1a2547ae7ea';
+      // Gerar imagem base64 do QR Code usando a biblioteca qrcode já presente no projeto
+      const qrBase64 = await QRCode.toDataURL(staticKey, {
+        errorCorrectionLevel: 'M',
+        type: 'image/png',
+        width: 300,
+        margin: 1,
       });
-      const data = await res.json();
-      console.log("Dados do Pix recebidos:", data);
+      const data = {
+        id: 'static-pix',
+        status: 'pending',
+        transaction_amount: 5.0,
+        point_of_interaction: {
+          qr_code: staticKey,
+          qr_code_base64: qrBase64.replace(/^data:image\/png;base64,/, ''),
+        },
+      };
+      console.log('🔔 QR Code estático gerado', data);
       setQrData(data);
     } catch (err) {
-      console.error("Erro ao gerar Pix:", err);
+      console.error('❌ Erro ao gerar QR estático:', err);
     }
     setLoading(false);
   };
@@ -484,8 +492,8 @@ export default function App() {
                   key={i}
                   onClick={() => selectOption(i)}
                   className={`text-left p-4 rounded-2xl border-2 transition-all duration-200 ${answers[index] === i
-                      ? 'border-[#3b82f6] bg-[#dbeafe] shadow-md'
-                      : 'border-[#e5e7eb] hover:border-[#93c5fd] hover:shadow-sm'
+                    ? 'border-[#3b82f6] bg-[#dbeafe] shadow-md'
+                    : 'border-[#e5e7eb] hover:border-[#93c5fd] hover:shadow-sm'
                     }`}
                 >
                   <div className="font-medium text-gray-800">
@@ -595,8 +603,8 @@ export default function App() {
                       <div
                         key={q.id}
                         className={`p-4 rounded-xl border-2 ${isCorrect
-                            ? 'border-green-300 bg-green-50'
-                            : 'border-red-300 bg-red-50'
+                          ? 'border-green-300 bg-green-50'
+                          : 'border-red-300 bg-red-50'
                           }`}
                       >
                         <div className="font-semibold text-gray-800 mb-2">
